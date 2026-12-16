@@ -1,0 +1,110 @@
+name: Deploy translations to GitHub Pages
+
+on:
+  push:
+    branches: ["develop"]
+    paths:
+      - "po/**"
+      - "bookbabel.toml"
+      - ".github/workflows/pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install AsciiDoc toolchain
+        run: sudo apt-get update && sudo apt-get install -y po4a asciidoctor
+
+      - name: Install BookBabel
+        run: cargo install --git https://github.com/alexpozdnyakof/bookbabel --tag v0.6.9 --locked --force
+
+      - name: Build translations
+        run: |
+          bookbabel extract --src . --out po/messages.pot --format asciidoc
+          mkdir -p site
+          shopt -s nullglob
+          declare -a LANGS=()
+          for po in po/*.po; do
+            lang=$(basename "$po" .po)
+            total=$(grep -c '^msgid "' "$po" || true)
+            translated=$(awk '/^msgid "/{getline; if ($0 ~ /^msgstr "[^"]/) n++} END{print n+0}' "$po")
+            if [ "$total" -eq 0 ]; then
+              continue
+            fi
+            pct=$((translated * 100 / total))
+            echo "=== $lang: ${pct}% (${translated}/${total}) ==="
+            if [ "$pct" -lt 10 ]; then
+              echo "skip: less than 10% translated"
+              continue
+            fi
+            bookbabel build --src . --po-dir po --lang "$lang" --out "site/$lang" --format asciidoc
+            LANGS+=("$lang")
+          done
+          if [ "${#LANGS[@]}" -eq 1 ]; then
+            lang="${LANGS[0]}"
+            printf '%s\n' \
+              '<!DOCTYPE html>' \
+              "<html lang=\"$lang\">" \
+              '<head>' \
+              '  <meta charset="utf-8">' \
+              "  <meta http-equiv=\"refresh\" content=\"0; url=./$lang/\">" \
+              "  <link rel=\"canonical\" href=\"https://alexpozdnyakof.github.io/mastering-lightning-network/$lang/\">" \
+              '  <title>Mastering the Lightning Network — Русское издание</title>' \
+              '</head>' \
+              '<body>' \
+              '  <p><a href="./ru/">Читать Mastering the Lightning Network на русском</a> · <a href="https://alexpozdnyakof.github.io/mastering-ethereum-2/donate.html">Поддержать проект</a> · <a href="https://github.com/alexpozdnyakof/mastering-lightning-network">GitHub</a></p>' \
+              '</body>' \
+              '</html>' > site/index.html
+          elif [ "${#LANGS[@]}" -gt 1 ]; then
+            {
+              echo '<!DOCTYPE html>'
+              echo '<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
+              echo '<title>Mastering the Lightning Network — Translations</title>'
+              echo '<style>body{max-width:640px;margin:4rem auto;padding:0 1rem;font-family:system-ui,sans-serif;line-height:1.6}a{color:#2563eb;text-decoration:none}a:hover{text-decoration:underline}li{margin:.4rem 0}</style></head><body>'
+              echo '<h1>Mastering the Lightning Network</h1><ul>'
+              for lang in "${LANGS[@]}"; do
+                case "$lang" in
+                  ru) name="Русский" ;;
+                  en) name="English" ;;
+                  zh) name="中文" ;;
+                  es) name="Español" ;;
+                  ja) name="日本語" ;;
+                  ko) name="한국어" ;;
+                  *) name="$lang" ;;
+                esac
+                echo "  <li><a href=\"./$lang/\">$name ($lang)</a></li>"
+              done
+              echo '</ul></body></html>'
+            } > site/index.html
+          fi
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./site
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

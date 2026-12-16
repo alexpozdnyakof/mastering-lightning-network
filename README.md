@@ -1,3 +1,24 @@
+# Mastering the Lightning Network — Multilingual Edition
+
+[English (original)](README.md) | [Русский](README.ru.md)
+
+Free online multilingual edition of **Mastering the Lightning Network, 1st Edition**,
+built from the sources of [lnbook/lnbook](https://github.com/lnbook/lnbook)
+(AsciiDoc + gettext) and published on
+**[GitHub Pages](https://alexpozdnyakof.github.io/mastering-lightning-network)**.
+
+**[Read online in Russian](https://alexpozdnyakof.github.io/mastering-lightning-network/ru/)**
+
+| Language | Code | Status |
+|---|---|---|
+| [🇷🇺 Russian](https://alexpozdnyakof.github.io/mastering-lightning-network/ru/) | `ru` | published |
+
+A language is published once its catalog is ≥10% translated (enforced in CI).
+
+The translation is done with [BookBabel](https://github.com/alexpozdnyakof/bookbabel). If you find any errors or inaccuracies in the translation, please submit a pull request. If you like the translation — support the author: [Fuel my AI](https://alexpozdnyakof.github.io/mastering-ethereum-2/donate.html).
+
+---
+
 # Mastering the Lightning Network
 
 [![CC BY-SA 4.0][cc-by-sa-shield]][cc-by-sa]
