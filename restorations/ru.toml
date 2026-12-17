@@ -1,0 +1,23 @@
+# Реставрации перевода Mastering the Lightning Network (ru).
+# id — хэш оригинального msgid: bookbabel segments --po po/ru.po --chapter <slug> --grep "<текст>"
+
+[[restore]]
+id = "0174724d30ce8259"
+reason = "В оригинале примеры даны для Ubuntu 20.04 LTS. Обновлено до актуального долгосрочного релиза Ubuntu 24.04 LTS: используемые в главе команды apt и инструменты сборки в нём работают аналогично."
+source_url = "https://ubuntu.com/about/release-cycle"
+date = "2026-12"
+text = '''((("command line")))((("development environment","command line")))((("Lightning node software","command line")))Примеры в этой главе и в большей части книги используют терминал командной строки. Это значит, что вы вводите команды в терминал и получаете текстовые ответы. Все примеры демонстрируются на операционной системе на базе ядра Linux и системы GNU, а именно на актуальном долгосрочном стабильном релизе Ubuntu (Ubuntu 24.04 LTS). Большинство примеров можно повторить и на других ОС, например Windows или macOS, с небольшими изменениями команд. Главное различие между системами — _менеджер пакетов_, который устанавливает необходимые программные библиотеки и их зависимости. В примерах мы будем использовать +apt+, менеджер пакетов Ubuntu. На macOS часто используется менеджер пакетов https://brew.sh[Homebrew], доступный через команду +brew+.'''
+
+[[restore]]
+id = "ab2b818f199728fe"
+reason = "В 2021 году проект c-lightning был официально переименован в Core Lightning (CLN), хотя бинарные файлы и многие пакеты сохранили прежнее имя. Уточняем оба названия и официальное описание реализации."
+source_url = "https://github.com/ElementsProject/lightning"
+date = "2026-12"
+text = '''((("c-lightning Lightning Node project", id="ix_04_node_client-asciidoc7", range="startofrange")))((("Lightning node software","c-lightning Lightning Node project", id="ix_04_node_client-asciidoc8", range="startofrange")))`c-lightning` (с 2021 года — Core Lightning, CLN) — легковесная, гибко настраиваемая и полностью совместимая со стандартами BOLT реализация протокола LN, разработанная Blockstream в рамках Elements Project. Проект с открытым исходным кодом и разрабатывается совместно на https://github.com/ElementsProject/lightning[GitHub].'''
+
+[[restore]]
+id = "64bc9b8dfd8ecb7b"
+reason = "Обновлены название проекта (Core Lightning) и ссылка на официальную инструкцию по сборке: в репозитории ElementsProject/lightning основной веткой теперь является main."
+source_url = "https://github.com/ElementsProject/lightning/blob/main/doc/INSTALL.md"
+date = "2026-12"
+text = '''((("c-lightning Lightning Node project","installing c-lightning from source code")))Разработчики Core Lightning (`c-lightning`) подготовили подробные инструкции по сборке из исходного кода. Мы будем следовать официальной инструкции https://github.com/ElementsProject/lightning/blob/main/doc/INSTALL.md[на GitHub].'''

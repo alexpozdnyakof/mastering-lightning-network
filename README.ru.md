@@ -17,6 +17,10 @@
 
 Перевод выполнен с помощью [BookBabel](https://github.com/alexpozdnyakof/bookbabel). Если вы нашли ошибки или неточности — присылайте pull request. Если вам понравился перевод — поддержите автора: [Fuel my AI](https://alexpozdnyakof.github.io/mastering-ethereum-2/donate.html).
 
+## Реставрация устаревших мест
+
+Устаревшие фрагменты (например, переименование `c-lightning` в Core Lightning) обновляются через оверлей `restorations/<lang>.toml`, не изменяя сам перевод в `po/`. Такие абзацы помечены сноской **↻ обновлено** с пояснением причины, ссылкой на источник и переходом к тому же абзацу в [исходном переводе без правок](https://alexpozdnyakof.github.io/mastering-lightning-network/original/ru/).
+
 ## Авторы оригинала
 
 - [Andreas M. Antonopoulos](https://github.com/aantonop)
